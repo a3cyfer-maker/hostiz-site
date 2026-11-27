@@ -1,28 +1,48 @@
-# Publicacao automatica da Hostiz
+# Publicação da Hostiz na Cloudflare
 
-O arquivo `.github/workflows/deploy-ftp.yml` valida e publica automaticamente o conteudo de `dist/` sempre que houver um `push` na branch `main` que altere o site.
+Atualizado em 27/11/2026.
 
-## Segredos obrigatorios no GitHub
+## Estrutura e versões
 
-Em **Settings > Secrets and variables > Actions > Secrets**, cadastre:
+O site é estático e a pasta publicada é `dist/`, com `index.html`, `styles.css`, `script.js` e `assets/`. Não precisa de build nem servidor de aplicação.
 
-- `FTP_SERVER`: endereco do servidor FTP, sem `ftp://`.
-- `FTP_USERNAME`: usuario da hospedagem.
-- `FTP_PASSWORD`: senha da hospedagem.
+A versão visual de referência é a versão 47 do Sites, descrita no README. Na conferência desta data, o código deste GitHub ainda estava na versão institucional anterior. Sincronize os arquivos completos antes de esperar o novo layout na Cloudflare. Os commits e deploys do Sites não atualizam este GitHub automaticamente.
 
-Segredos opcionais:
+## Cloudflare Workers com GitHub
 
-- `FTP_PORT`: porta do FTP. Se nao for informado, usa `21`.
-- `FTP_TARGET_DIR`: pasta remota que recebe o site. Se nao for informada, usa a pasta inicial da conta FTP.
+Conecte `a3cyfer-maker/hostiz-site`, branch `main`:
 
-## Verificacao depois da publicacao
+| Campo | Configuração |
+| --- | --- |
+| Nome do Worker | `hostiz-site` |
+| Diretório raiz | Raiz do repositório |
+| Comando de build | Vazio |
+| Comando de implantação | `npx wrangler deploy --assets ./dist --name hostiz-site` |
 
-Em **Settings > Secrets and variables > Actions > Variables**, crie `SITE_URL` com a URL publica do site. Quando essa variavel existir, a automacao acessa o endereco depois do envio e marca a publicacao como falha se o site nao responder.
+O comando de implantação é diferente do campo de build. Se a interface não permitir definir o comando, confira os logs e ajuste as configurações de Builds antes de considerar o deploy concluído.
 
-## Como publicar
+Teste primeiro a URL workers.dev retornada pela Cloudflare. Confira a hero, a reprodução do vídeo, o menu mobile, os contatos, os quatro projetos e seus links. O estado da publicação e do domínio precisa ser confirmado no painel; esta documentação não comprova que o deploy ocorreu.
 
-1. Altere os arquivos dentro de `dist/`.
-2. Envie a alteracao para a branch `main`.
-3. Acompanhe a execucao em **Actions > Publicar site por FTP**.
+## Domínio
 
-A publicacao envia somente arquivos novos ou modificados e nao apaga arquivos remotos automaticamente.
+No Worker, em Configurações → Domínios e rotas, adicione os domínios personalizados `hostiz.com.br` e `www.hostiz.com.br`. O domínio deve estar na conta Cloudflare. Resolva apenas registros A/AAAA/CNAME em conflito com esses endereços, preservando outros registros DNS.
+
+Após a ativação, verifique HTTPS e ambos os endereços. Ao preparar o código para produção, ajuste canonical, og:url e dados estruturados para o domínio público; não altere URLs de imagens sem confirmar os arquivos correspondentes.
+
+## Atualizações seguintes
+
+1. Atualize os arquivos necessários em `dist/`.
+2. Execute a validação estática e a checagem de JavaScript do README.
+3. Envie para `main`.
+4. Se a integração de Builds estiver ativa, acompanhe a implantação no painel da Cloudflare.
+5. Verifique o resultado público e guarde a versão anterior para rollback.
+
+## FTP legado
+
+`.github/workflows/deploy-ftp.yml` ainda existe e pode executar em mudanças em `dist/**` ou manualmente. Ele pertence à publicação antiga por FTP; não configura nem publica o Worker. Os segredos FTP não são necessários na Cloudflare. Revise ou desative esse workflow antes de retomar alterações no site, para evitar tentativas de envio à hospedagem anterior.
+
+## Documentação oficial
+
+- https://developers.cloudflare.com/workers/static-assets/
+- https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
+- https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
