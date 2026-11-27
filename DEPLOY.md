@@ -6,7 +6,7 @@ Atualizado em 27/11/2026.
 
 O site é estático e a pasta publicada é `dist/`, com `index.html`, `styles.css`, `script.js` e `assets/`. Não precisa de build nem servidor de aplicação.
 
-A versão visual de referência é a versão 47 do Sites, descrita no README. Na conferência desta data, o código deste GitHub ainda estava na versão institucional anterior. Sincronize os arquivos completos antes de esperar o novo layout na Cloudflare. Os commits e deploys do Sites não atualizam este GitHub automaticamente.
+A versão visual de referência é a versão 47 do Sites, descrita no README. Os arquivos utilizados pela versão 47 foram sincronizados neste GitHub em 27/11/2026, incluindo o vídeo e as quatro imagens do portfólio. Os commits e deploys do Sites não atualizam este GitHub automaticamente.
 
 ## Cloudflare Workers com GitHub
 
@@ -39,10 +39,14 @@ Após a ativação, verifique HTTPS e ambos os endereços. Ao preparar o código
 
 ## FTP legado
 
-`.github/workflows/deploy-ftp.yml` ainda existe e pode executar em mudanças em `dist/**` ou manualmente. Ele pertence à publicação antiga por FTP; não configura nem publica o Worker. Os segredos FTP não são necessários na Cloudflare. Revise ou desative esse workflow antes de retomar alterações no site, para evitar tentativas de envio à hospedagem anterior.
+`.github/workflows/deploy-ftp.yml` foi desativado: não reage a pushes e seu job está bloqueado mesmo quando acionado manualmente. Ele não publica arquivos nem usa segredos FTP. A publicação atual utiliza a integração de Builds da Cloudflare.
 
 ## Documentação oficial
 
 - https://developers.cloudflare.com/workers/static-assets/
 - https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
 - https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+
+## Configuração versionada
+
+`wrangler.jsonc` define o Worker `hostiz-site` e os assets em `./dist`. Com essa configuração, o comando de implantação pode ser `npx wrangler deploy`. Os domínios continuam sob gerenciamento do painel da Cloudflare.

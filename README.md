@@ -16,7 +16,7 @@ A última versão revisada no Sites é a versão 47, com foco em negócios locai
 Referência: https://hostiz-tecnologia.dvdasl.chatgpt.site/
 Commit da fonte no Sites: `374e92f58d116807e4c0e6692a7bf0511fa91381` (repositório separado).
 
-**Estado verificado em 27/11/2026:** o `dist/` deste GitHub ainda contém a versão institucional anterior, com imagem estática do polvo e dois projetos. Atualizar esta documentação não substitui o código. Antes de publicar a versão visual acima, sincronize a pasta `dist/` completa a partir da fonte do Sites, incluindo CSS, JavaScript, imagens e vídeo.
+**Sincronizado em 27/11/2026:** a pasta `dist/` deste GitHub recebeu os arquivos utilizados pela versão 47 do Sites, incluindo o vídeo e os quatro projetos. O deploy na Cloudflare deve ser confirmado no painel.
 
 ## Validação
 
@@ -29,4 +29,4 @@ node --check dist/script.js
 
 Destino escolhido: Cloudflare Workers, Worker `hostiz-site`, domínio desejado `hostiz.com.br`. Consulte [DEPLOY.md](DEPLOY.md).
 
-A publicação no Sites e a publicação via GitHub/Cloudflare são independentes. A Hostoo deixou de ser o destino desejado; o workflow FTP existente é legado.
+A publicação no Sites e a publicação via GitHub/Cloudflare são independentes. A Hostoo deixou de ser o destino desejado; o workflow FTP legado está desativado.
