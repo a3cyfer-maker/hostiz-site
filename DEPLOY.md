@@ -1,12 +1,12 @@
 # Publicação da Hostiz na Cloudflare
 
-Atualizado em 27/11/2026.
+Atualizado em 02/12/2026.
 
 ## Estrutura e versões
 
 O site é estático e a pasta publicada é `dist/`, com `index.html`, `styles.css`, `script.js` e `assets/`. Não precisa de build nem servidor de aplicação.
 
-A versão visual de referência é a versão 47 do Sites, descrita no README. Os arquivos utilizados pela versão 47 foram sincronizados neste GitHub em 27/11/2026, incluindo o vídeo e as quatro imagens do portfólio. Os commits e deploys do Sites não atualizam este GitHub automaticamente.
+A versão de referência é a versão 48 do Sites, descrita no README. Em 02/12/2026 foram sincronizados os dois links de Identidade Fora da Caixa para https://identidade-fora-da-caixa.pages.dev/. Os arquivos visuais da versão 47 e a correção de reprodução do vídeo existente no GitHub foram preservados. Os commits e deploys do Sites não atualizam este GitHub automaticamente.
 
 ## Cloudflare Workers com GitHub
 

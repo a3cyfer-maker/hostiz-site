@@ -4,19 +4,19 @@ Site estático da Hostiz. Os arquivos publicados ficam em `dist/` (HTML, CSS, Ja
 
 ## Referência visual atual
 
-A última versão revisada no Sites é a versão 47, com foco em negócios locais de Sorocaba, vídeo do polvo em loop sem moldura, layout responsivo e quatro projetos no portfólio:
+A última versão revisada no Sites é a versão 48, com foco em negócios locais de Sorocaba, vídeo do polvo em loop sem moldura, layout responsivo e quatro projetos no portfólio:
 
 | Projeto | Link |
 | --- | --- |
 | Lu Móveis Planejados | https://lucostamoveis.com/ |
-| Identidade Fora da Caixa | https://identidadeforadacaixa.site/ |
+| Identidade Fora da Caixa | https://identidade-fora-da-caixa.pages.dev/ |
 | TEX VPN | https://texvpn.online/ |
 | Fernanda De Grande | https://fernandadegrande.a3cyfer.workers.dev/ |
 
 Referência: https://hostiz-tecnologia.dvdasl.chatgpt.site/
-Commit da fonte no Sites: `374e92f58d116807e4c0e6692a7bf0511fa91381` (repositório separado).
+Commit da fonte no Sites: `d60bf5c7a4851b20d58abebb7d22332d9d671443` (repositório separado).
 
-**Sincronizado em 27/11/2026:** a pasta `dist/` deste GitHub recebeu os arquivos utilizados pela versão 47 do Sites, incluindo o vídeo e os quatro projetos. O deploy na Cloudflare deve ser confirmado no painel.
+**Sincronizado em 02/12/2026:** aplicada a alteração da versão 48 do Sites: os dois links de Identidade Fora da Caixa agora apontam para o Cloudflare Pages. A correção de reprodução do vídeo existente neste repositório foi preservada. O deploy na Cloudflare deve ser confirmado no painel ou pelo conteúdo público.
 
 ## Validação
 
